@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: "Black Han Sans"; src: url("/fonts/BlackHanSans-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Do Hyeon"; src: url("/fonts/DoHyeon-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Jua"; src: url("/fonts/Jua-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Gothic A1"; src: url("/fonts/GothicA1-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "NanumGothic"; src: url("/fonts/NanumGothic-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 96%;
+    --primary: 346 100% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 5% 13%;
+    --muted-foreground: 240 5% 62%;
+    --accent: 240 5% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 17%;
+    --input: 240 5% 20%;
+    --ring: 346 100% 58%;
+    --radius: 0.6rem;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+/* 미리보기 자막 애니메이션 (FFmpeg ASS 효과와 동일하게 맞춤) */
+@keyframes sub-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes sub-bounce { 0% { transform: scale(1.25); } 40% { transform: scale(.9); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes sub-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sub-slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.anim-pop { animation: sub-pop .2s ease-out both; }
+.anim-bounce { animation: sub-bounce .23s ease-out both; }
+.anim-fade { animation: sub-fade .18s ease-out both; }
+.anim-slide-up { animation: sub-slide-up .2s ease-out both; }
+
+@keyframes kb-in { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes kb-out { from { transform: scale(1.1); } to { transform: scale(1); } }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
